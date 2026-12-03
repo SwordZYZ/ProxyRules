@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 
 SOURCE_URL = "https://www.gstatic.com/ipranges/goog.json"
-PROXY_CONFIG = Path(__file__).resolve().parents[2]
+PROXY_CONFIG = Path(__file__).resolve().parents[1] / "ProxyConfig"
 BEIJING_TIME = timezone(timedelta(hours=8))
 UPDATED_LINE = re.compile(rb"^# UPDATED: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\n", re.MULTILINE)
 

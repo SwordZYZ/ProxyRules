@@ -58,5 +58,5 @@ GitHub Actions 每周一 09:17（北京时间）同步三个规则集，也可�
 在项目根目录手动更新可以运行以下命令。脚本只使用 Python 标准库。
 
 ```sh
-python3 ProxyConfig/Clash/rule/update_google_ip.py
+python3 scripts/update_google_ip.py
 ```

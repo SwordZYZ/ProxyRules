@@ -21,7 +21,7 @@ jobs:
           ref: ${{ github.ref }}
 
       - name: Generate Google IP rule lists
-        run: python3 ProxyConfig/Clash/rule/update_google_ip.py
+        run: python3 scripts/update_google_ip.py
 
       - name: Commit changed rules
         shell: bash
