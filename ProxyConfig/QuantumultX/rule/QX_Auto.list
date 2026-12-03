@@ -54,4 +54,4 @@ HOST-SUFFIX,rclone2.siriscloudserver.top,HK_Auto
 HOST-SUFFIX,gsa.apple.com,iCloud
 
 # NAME: 分流规则
-HOST-SUFFIX,magicrule.pages.dev
+HOST-SUFFIX,magicrule.pages.dev,HK_Auto
