@@ -85,8 +85,8 @@ def update_rules():
     clash_and_loon = render_rules(ipv4, ipv6, "IP-CIDR", "IP-CIDR6", "no-resolve", updated_at)
     quantumult_x = render_rules(ipv4, ipv6, "ip-cidr", "ip6-cidr", "proxy", updated_at)
     write_rules("Clash/GoogleIP.list", clash_and_loon)
-    write_rules("Loon/Loon_GoogleIP.list", clash_and_loon)
-    write_rules("QuantumultX/QX_GoogleIP.list", quantumult_x)
+    write_rules("Loon/GoogleIP.list", clash_and_loon)
+    write_rules("QuantumultX/GoogleIP.list", quantumult_x)
 
 
 if __name__ == "__main__":

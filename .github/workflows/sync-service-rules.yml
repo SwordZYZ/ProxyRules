@@ -31,7 +31,7 @@ jobs:
         run: |
           git add -- rule/Clash/EHGallery.list rule/Clash/Picacg.list \
             rule/Loon/EHGallery.list rule/Loon/Picacg.list \
-            rule/QuantumultX/QX_EhViewer.list rule/QuantumultX/QX_Picacg.list
+            rule/QuantumultX/EHGallery.list rule/QuantumultX/Picacg.list
           if git diff --cached --quiet; then
             exit 0
           fi

@@ -85,12 +85,12 @@ class GenerationTests(unittest.TestCase):
                 [f"DOMAIN-SUFFIX,{name}" for name in PICACG_DOMAINS],
             )
         self.assertEqual(
-            body(files[Path("QuantumultX/QX_EhViewer.list")][0]),
+            body(files[Path("QuantumultX/EHGallery.list")][0]),
             [f"HOST-SUFFIX,{name},EH" for name in EH_DOMAINS]
             + ["IP-CIDR,178.175.128.0/21,EH"],
         )
         self.assertEqual(
-            body(files[Path("QuantumultX/QX_Picacg.list")][0]),
+            body(files[Path("QuantumultX/Picacg.list")][0]),
             [f"HOST-SUFFIX,{name},proxy" for name in PICACG_DOMAINS],
         )
 

@@ -129,14 +129,14 @@ def render(name, domains, source, updated, qx_policy=None, fallback=None):
 def generate_outputs(eh_domains, picacg_domains, updated):
     outputs = {}
     services = (
-        ("EHGallery", eh_domains, EH_SOURCE, EH_FALLBACK, "QX_EhViewer.list", "EH"),
-        ("Picacg", picacg_domains, PICACG_SOURCE, None, "QX_Picacg.list", "proxy"),
+        ("EHGallery", eh_domains, EH_SOURCE, EH_FALLBACK, "EH"),
+        ("Picacg", picacg_domains, PICACG_SOURCE, None, "proxy"),
     )
-    for name, domains, source, fallback, qx_file, qx_policy in services:
+    for name, domains, source, fallback, qx_policy in services:
         standard = render(name, domains, source, updated, fallback=fallback)
         for client in ("Clash", "Loon"):
             outputs[f"{client}/{name}.list"] = standard
-        outputs[f"QuantumultX/{qx_file}"] = render(
+        outputs[f"QuantumultX/{name}.list"] = render(
             name, domains, source, updated, qx_policy=qx_policy, fallback=fallback
         )
     return outputs
