@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 
 SOURCE_URL = "https://www.gstatic.com/ipranges/goog.json"
-PROXY_CONFIG = Path(__file__).resolve().parents[1] / "ProxyConfig"
+RULE_ROOT = Path(__file__).resolve().parents[1] / "rule"
 BEIJING_TIME = timezone(timedelta(hours=8))
 UPDATED_LINE = re.compile(rb"^# UPDATED: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\n", re.MULTILINE)
 
@@ -63,18 +63,18 @@ def render_rules(ipv4, ipv6, ipv4_rule, ipv6_rule, parameter, updated_at):
 
 
 def write_rules(relative_path, content):
-    rule_file = PROXY_CONFIG / relative_path
+    rule_file = RULE_ROOT / relative_path
     if rule_file.exists():
         previous, timestamp_count = UPDATED_LINE.subn(b"", rule_file.read_bytes())
         if timestamp_count == 1 and previous == UPDATED_LINE.sub(b"", content):
-            print(f"{relative_path} is up to date")
+            print(f"rule/{relative_path} is up to date")
             return
 
     with TemporaryDirectory(dir=rule_file.parent) as directory:
         temporary_path = Path(directory) / rule_file.name
         temporary_path.write_bytes(content)
         temporary_path.replace(rule_file)
-    print(f"Updated {relative_path}")
+    print(f"Updated rule/{relative_path}")
 
 
 def update_rules():
@@ -84,9 +84,9 @@ def update_rules():
     updated_at = datetime.now(BEIJING_TIME).strftime("%Y-%m-%d %H:%M:%S")
     clash_and_loon = render_rules(ipv4, ipv6, "IP-CIDR", "IP-CIDR6", "no-resolve", updated_at)
     quantumult_x = render_rules(ipv4, ipv6, "ip-cidr", "ip6-cidr", "proxy", updated_at)
-    write_rules("Clash/rule/GoogleIP.list", clash_and_loon)
-    write_rules("Loon/rule/Loon_GoogleIP.list", clash_and_loon)
-    write_rules("QuantumultX/rule/QX_GoogleIP.list", quantumult_x)
+    write_rules("Clash/GoogleIP.list", clash_and_loon)
+    write_rules("Loon/Loon_GoogleIP.list", clash_and_loon)
+    write_rules("QuantumultX/QX_GoogleIP.list", quantumult_x)
 
 
 if __name__ == "__main__":
