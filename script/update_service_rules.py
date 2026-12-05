@@ -19,7 +19,7 @@ EH_IP_SOURCE = (
 # Deliberately local: ACL4SSR publishes only the domain part. No runtime fetch.
 EH_FALLBACK = ipaddress.IPv4Network("178.175.128.0/21")
 RULE_ROOT = Path(__file__).resolve().parents[1] / "rule"
-REPO = "https://github.com/SwordZYZ/ProxyRules"
+REPO = "https://github.com/SwordZYZ/proxy_config_custom"
 BEIJING_TIME = timezone(timedelta(hours=8))
 UPDATED_LINE = re.compile(rb"^# UPDATED: \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\n", re.MULTILINE)
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")

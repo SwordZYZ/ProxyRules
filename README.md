@@ -1,4 +1,4 @@
-# ProxyRules
+# proxy_config_custom
 
 为 Clash、Loon、Quantumult X 和 Shadowrocket 提供分流规则、重写规则、客户端配置和共用图标。
 
